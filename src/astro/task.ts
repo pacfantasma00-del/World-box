@@ -1,4 +1,4 @@
-import { createHash, createPublicKey, randomUUID, verify as verifySignature } from 'node:crypto';
+import { createHash, createPublicKey, randomUUID, verify as verifySignature, type KeyObject } from 'node:crypto';
 import type { AstroTask } from './matrix';
 
 type NewTaskInput = {
@@ -98,7 +98,7 @@ function verifyIndependentAttestation(
     throw new Error('Assinatura Ed25519 inválida.');
   }
 
-  let publicKey;
+  let publicKey: KeyObject;
   try {
     publicKey = createPublicKey(publicKeyPem);
   } catch {
