@@ -184,5 +184,12 @@ export function transitionTask(
 
   if (nextStatus === 'EXECUTANDO') task.attempts += 1;
   task.status = nextStatus;
+  if (nextStatus === 'CONCLUÍDA') {
+    Object.freeze(task.prerequisites);
+    Object.freeze(task.plan);
+    Object.freeze(task.authorizedTools);
+    Object.freeze(task.evidence);
+    Object.freeze(task);
+  }
   return task;
 }
