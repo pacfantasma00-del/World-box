@@ -30,6 +30,9 @@ export interface AstroTask {
   createdAt: number;
   completedAt?: number;
   verifiedBy?: string;
+  verifiedAt?: number;
+  verificationEvidenceSha256?: string;
+  verificationSignature?: string;
 }
 
 export interface AntiQuotaMetrics {
