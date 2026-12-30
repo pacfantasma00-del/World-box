@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { generateKeyPairSync, sign } from 'node:crypto';
+import { generateKeyPairSync, sign, type KeyObject } from 'node:crypto';
 import {
   addTaskEvidence,
   buildTaskVerificationPayload,
@@ -37,7 +37,7 @@ function withAuditorEnvironment<T>(publicKey: string, run: () => T): T {
 
 function signedAttestation(
   task: ReturnType<typeof prepareTask>,
-  privateKey: ReturnType<typeof generateKeyPairSync<'ed25519'>>['privateKey'],
+  privateKey: KeyObject,
   overrides: Partial<Omit<TaskVerification, 'signature'>> = {},
 ): TaskVerification {
   const unsigned = {
