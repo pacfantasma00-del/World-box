@@ -111,6 +111,8 @@ test('conclusão exige assinatura Ed25519 independente vinculada às evidências
       () => addTaskEvidence(task, 'Nova evidência após conclusão.'),
       /não pode ser alterada/,
     );
+    assert.throws(() => task.evidence.push('Mutação direta após atestado.'), TypeError);
+    assert.throws(() => { task.goal = 'Objetivo adulterado'; }, TypeError);
   });
 });
 
